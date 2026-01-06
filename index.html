@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelChef - India's Transparent Travel Company</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        :root {
+            --brand-color: #60865e;
+            --brand-dark: #4a6b48;
+            --brand-light: #7aa578;
+        }
+        
+        .brand-bg {
+            background-color: var(--brand-color);
+        }
+        
+        .brand-text {
+            color: var(--brand-color);
+        }
+        
+        .brand-border {
+            border-color: var(--brand-color);
+        }
+        
+        .hero-video-container {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            overflow: hidden;
+        }
+        
+        .hero-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stat-badge {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 16px 24px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+        
+        .destination-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .destination-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(96, 134, 94, 0.2);
+        }
+        
+        .destination-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 24px;
+            color: white;
+        }
+        
+        .trip-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .trip-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(96, 134, 94, 0.15);
+        }
+        
+        .trip-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .badge-offer {
+            background: #ff4444;
+            color: white;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+        
+        .whatsapp-float i {
+            color: white;
+            font-size: 32px;
+        }
+        
+        .tab-button {
+            padding: 12px 24px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            color: var(--brand-color);
+            border-bottom-color: var(--brand-color);
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 32px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: #f0f5ef;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .testimonial-card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .blog-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .blog-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 4px 20px rgba(96, 134, 94, 0.1);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .faq-answer.active {
+            max-height: 500px;
+            margin-top: 16px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-video-container {
+                height: 400px;
+            }
+            
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+            }
+            
+            .whatsapp-float i {
+                font-size: 26px;
+            }
+        }
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/919548690381?text=Hey!%20TravelChef%20I%20am%20interested%20in%20your%20trips" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold brand-text">TravelChef</div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#trips" class="text-gray-700 hover:text-[#60865e] font-medium">👥 Group Trips</a>
+                    <a href="#deals" class="text-gray-700 hover:text-[#60865e] font-medium">🏷️ Deals</a>
+                    <a href="#destinations" class="text-gray-700 hover:text-[#60865e] font-medium">🗺️ Travel Styles</a>
+                    <a href="#about" class="text-gray-700 hover:text-[#60865e] font-medium">About Us</a>
+                    <a href="tel:+919548690381" class="brand-bg text-white px-6 py-2 rounded-full font-medium hover:opacity-90 transition">
+                        📞 9548690381
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="flex justify-between items-center mb-8">
+            <div class="text-2xl font-bold brand-text">TravelChef</div>
+            <button id="closeMobileMenu" class="text-gray-700">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <div class="flex flex-col space-y-4">
+            <a href="#trips" class="text-gray-700 hover:text-[#60865e] font-medium text-lg">👥 Group Trips</a>
+            <a href="#deals" class="text-gray-700 hover:text-[#60865e] font-medium text-lg">🏷️ Deals</a>
+            <a href="#destinations" class="text-gray-700 hover:text-[#60865e] font-medium text-lg">🗺️ Travel Styles</a>
+            <a href="#about" class="text-gray-700 hover:text-[#60865e] font-medium text-lg">About Us</a>
+            <a href="tel:+919548690381" class="brand-bg text-white px-6 py-3 rounded-full font-medium text-center">
+                📞 9548690381
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-video-container">
+        <video class="hero-video" autoplay muted loop playsinline id="heroVideo">
+            <source src="https://d1zvcmhypeawxj.cloudfront.net/home/video_web/web-main-banner--mp4-b13fd942f1-1759143371864.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay">
+            <div class="text-center text-white px-4">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6">India's Transparent Travel Company</h1>
+                <p class="text-xl md:text-2xl mb-8">No Bullshit, By The Travelers, For The Travelers</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-4">Explore Destinations</h2>
+            
+            <!-- Tabs -->
+            <div class="flex justify-center space-x-4 mb-12 overflow-x-auto">
+                <button class="tab-button active" data-tab="all">🌍 All</button>
+                <button class="tab-button" data-tab="international">✈️ International</button>
+                <button class="tab-button" data-tab="domestic">🇮🇳 Domestic</button>
+                <button class="tab-button" data-tab="weekend">🚗 Weekend</button>
+            </div>
+            
+            <!-- Destinations Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="destination-card" onclick="openDestinationModal('meghalaya')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/ph-iti-card-webp-6def0701c3-1765624470391.webp" alt="Philippines">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Philippines</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('spiti')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Meghalaya/frame-6272-webp-8cbfb2b46d-1751534528601.webp" alt="Meghalaya">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Meghalaya</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('himachal')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Japan/frame-5499-webp-c7acc9f2ed-1751538406384.webp" alt="Japan">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Japan</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('ladakh')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/misc/cover_web/spiti-cover-destination-webp-0301cac690-1752189754119.webp" alt="Spiti Valley">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Spiti Valley</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('kashmir')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/frame-6475-webp-d7098a8a9f-1761655745352.webp" alt="Vietnam">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Vietnam</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('kerala')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Europe/frame-6338-webp-805c1c33d2-1751525081460.webp" alt="Tawang">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Tawang</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('bali')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/frame-6473-webp-36e7ee6d2c-1761655745585.webp" alt="Bali">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Bali</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('dubai')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/frame-6471-webp-9af73f053f-1761655745776.webp" alt="Ladakh">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Ladakh</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('thailand')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Thailand/frame-5631-webp-827a4e98ee-1751537372465.webp" alt="Thailand">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Thailand</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('vietnam')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/frame-6479-webp-954116378b-1761655744896.webp" alt="Himachal Pradesh">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Himachal Pradesh</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('georgia')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Dubai/frame-1-webp-f600e1c67b-1751537464256.webp" alt="Dubai">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Dubai</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card" onclick="openDestinationModal('japan')">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/frame-6481-webp-069c9374ca-1761655744677.webp" alt="Manali">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Manali</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Georgia/frame-5487-webp-f5e31235ae-1751538528296.webp" alt="Georgia">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Georgia</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Kerala/images/a02556e5-db97-46f2-9403-8cb1ea80e247-0lxlfy-webp-d9ab58f9c6-1751895857102.webp" alt="Kerala">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Kerala</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/frame-6477-webp-869b872901-1761655745146.webp" alt="Almaty">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Almaty</h3>
+                    </div>
+                </div>
+                
+                <div class="destination-card">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/frame-6483-webp-8f4615eb35-1761655744245.webp" alt="Uttarakhand">
+                    <div class="destination-overlay">
+                        <h3 class="text-2xl font-bold">Uttarakhand</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Trips Section -->
+    <section id="trips" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-4xl font-bold">Upcoming Group Trips</h2>
+                <a href="#" class="brand-text font-semibold hover:underline">See All →</a>
+            </div>
+            
+            <!-- Trip Filters -->
+            <div class="flex flex-wrap gap-3 mb-12 overflow-x-auto">
+                <button class="px-4 py-2 rounded-full border-2 brand-border brand-text font-medium">All</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Spiti Valley</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Meghalaya</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Himachal Pradesh</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Dubai</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Almaty</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Bhutan</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Bali</button>
+                <button class="px-4 py-2 rounded-full border-2 border-gray-300 text-gray-700 font-medium">Vietnam</button>
+            </div>
+            
+            <!-- Trips Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Trip Card 1 -->
+                <div class="trip-card">
+                    <div class="relative">
+                        <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/winter-spiti-expedition-webp-5fbe76b0f8-1752085867172.webp" alt="Winter Spiti">
+                        <span class="absolute top-4 left-4 badge badge-offer">Free Goodies 🎉</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-600 mb-2">⌛ 6 nights / 7 days</div>
+                        <h3 class="text-xl font-bold mb-3">Winter Spiti 4x4 Expedition</h3>
+                        <div class="flex items-baseline space-x-2 mb-3">
+                            <span class="text-2xl font-bold brand-text">₹ 36,999</span>
+                            <span class="text-gray-400 line-through">₹ 41,999</span>
+                            <span class="text-green-600 font-semibold">₹ 5,000 Off</span>
+                        </div>
+                        <div class="text-sm text-gray-600">📅 Jan 10, Jan 24</div>
+                    </div>
+                </div>
+                
+                <!-- Trip Card 2 -->
+                <div class="trip-card">
+                    <div class="relative">
+                        <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Spiti valley/frame-6251-webp-a01b8e536e-1751531792037.webp" alt="Winter Spiti">
+                        <span class="absolute top-4 left-4 badge badge-offer">Free Goodies 🎉</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-600 mb-2">⌛ 6 nights / 7 days</div>
+                        <h3 class="text-xl font-bold mb-3">Winter Spiti Trip</h3>
+                        <div class="flex items-baseline space-x-2 mb-3">
+                            <span class="text-2xl font-bold brand-text">₹ 18,999</span>
+                            <span class="text-gray-400 line-through">₹ 20,999</span>
+                            <span class="text-green-600 font-semibold">₹ 2,000 Off</span>
+                        </div>
+                        <div class="text-sm text-gray-600">📅 Jan 10, Jan 17, Jan 24, Jan 31</div>
+                    </div>
+                </div>
+                
+                <!-- Trip Card 3 -->
+                <div class="trip-card">
+                    <div class="relative">
+                        <img src="https://d1zvcmhypeawxj.cloudfront.net/trip/cover_web/meghalaya-backpacking-trip-webp-b02afa8d0d-1752094807281.webp" alt="Meghalaya">
+                        <span class="absolute top-4 left-4 badge badge-offer">Free Goodies 🎉</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-600 mb-2">⌛ 5 nights / 6 days</div>
+                        <h3 class="text-xl font-bold mb-3">Meghalaya Backpacking - 6 Days Road Trip</h3>
+                        <div class="flex items-baseline space-x-2 mb-3">
+                            <span class="text-2xl font-bold brand-text">₹ 22,999</span>
+                            <span class="text-gray-400 line-through">₹ 24,999</span>
+                            <span class="text-green-600 font-semibold">₹ 2,000 Off</span>
+                        </div>
+                        <div class="text-sm text-gray-600">📅 Jan 10, Jan 17, Jan 24, Jan 31</div>
+                    </div>
+                </div>
+                
+                <!-- Trip Card 4 -->
+                <div class="trip-card">
+                    <div class="relative">
+                        <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Spiti valley/frame-6317-webp-65c3b107e8-1751531749699.webp" alt="Himachal">
+                        <span class="absolute top-4 left-4 badge badge-offer">Free Goodies 🎉</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-600 mb-2">⌛ 4 nights / 5 days</div>
+                        <h3 class="text-xl font-bold mb-3">Himachal Short Circuit 4N 5D</h3>
+                        <div class="flex items-baseline space-x-2 mb-3">
+                            <span class="text-2xl font-bold brand-text">₹ 16,999</span>
+                            <span class="text-gray-400 line-through">₹ 17,999</span>
+                            <span class="text-green-600 font-semibold">₹ 1,000 Off</span>
+                        </div>
+                        <div class="text-sm text-gray-600">📅 Jan 8, Jan 15, Jan 23, Feb 5</div>
+                    </div>
+                </div>
+                
+                <!-- Trip Card 5 -->
+                <div class="trip-card">
+                    <div class="relative">
+                        <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Dubai/frame-5430-webp-c74f3059d1-1751538606846.webp" alt="Dubai">
+                        <span class="absolute top-4 left-4 badge badge-offer">Free Goodies 🎉</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-600 mb-2">⌛ 5 nights / 6 days</div>
+                        <h3 class="text-xl font-bold mb-3">Dubai Group Departures with Abu Dhabi & Ferrari World</h3>
+                        <div class="flex items-baseline space-x-2 mb-3">
+                            <span class="text-2xl font-bold brand-text">₹ 56,999</span>
+                            <span class="text-gray-400 line-through">₹ 59,999</span>
+                            <span class="text-green-600 font-semibold">₹ 3,000 Off</span>
+                        </div>
+                        <div class="text-sm text-gray-600">📅 Jan 20, Feb 6, Feb 20, Mar 6</div>
+                    </div>
+                </div>
+                
+                <!-- Trip Card 6 -->
+                <div class="trip-card">
+                    <div class="relative">
+                        <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Almaty/frame-4-webp-a1b227df88-1751623290225.webp" alt="Almaty">
+                        <span class="absolute top-4 left-4 badge badge-offer">Free Goodies 🎉</span>
+                    </div>
+                    <div class="p-6">
+                        <div class="text-sm text-gray-600 mb-2">⌛ 5 nights / 6 days</div>
+                        <h3 class="text-xl font-bold mb-3">Almaty Tour Package (with Flights)</h3>
+                        <div class="flex items-baseline space-x-2 mb-3">
+                            <span class="text-2xl font-bold brand-text">₹ 77,999</span>
+                            <span class="text-gray-400 line-through">₹ 82,999</span>
+                            <span class="text-green-600 font-semibold">₹ 5,000 Off</span>
+                        </div>
+                        <div class="text-sm text-gray-600">📅 Jan 9, Jan 24, Feb 6, Mar 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book with Confidence Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-16">Book with Confidence</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Secure Your Spot by Paying 20% of the Trip</h3>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-credit-card brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Book Your Trip on Easy Zero-Cost EMI</h3>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-umbrella brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Free Travel Insurance on Every Trip</h3>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-times-circle brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Free Cancellation on Group Trips</h3>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Reschedule at No Extra Charges</h3>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">24*7 Support & Trained Trip Captains</h3>
+                </div>
+            </div>
+            
+            <p class="text-center text-sm text-gray-600 mt-8">T&C applied*</p>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-4">Reasons To Make Us Your Travel Bestie</h2>
+            <p class="text-center text-xl text-gray-600 mb-16">Vibe with Us</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-shield brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Solo is safe.</h3>
+                    <p class="text-gray-600">Girlies, you're safe AF. No need to wait on fam or besties—just pack and go! Explore stress-free with 100% freedom!</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-flag brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">We're the greenest flag.</h3>
+                    <p class="text-gray-600">We ensure safety with verified stays, reliable transport, and trained guides for a secure, comfy, and hassle-free trip.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marked-alt brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Our Group Captains are fire.</h3>
+                    <p class="text-gray-600">Our awesome trip captains are part-guide, part-friend and full time vibe curators.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-dollar-sign brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">No kebab main haddi.</h3>
+                    <p class="text-gray-600">No middlemen, no hidden fees. Enjoy direct bookings, lower costs, and personalized support for a seamless and affordable trip.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Vibe check comes first.</h3>
+                    <p class="text-gray-600">We customize your trips based on age groups, so you're not stuck vibing to someone else's playlist without permission.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle brand-text text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Transparent Pricing</h3>
+                    <p class="text-gray-600">No hidden costs, no surprises. What you see is what you pay. Complete transparency in all our dealings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-16">Reviews From Our Travelers</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-[#60865e] rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">Y</div>
+                        <div>
+                            <div class="font-bold">Yash</div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">The trip was well-planned and perfectly executed. Great coordination, smooth travel, comfortable stay, and beautiful locations. Every moment was enjoyable and stress-free. Highly recommended for anyone looking for a professional and memorable travel experience.</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-[#60865e] rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">D</div>
+                        <div>
+                            <div class="font-bold">Dishant Soni</div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">Just returned from an incredible trip to Spiti Valley, and it was everything I hoped for and more. The landscapes were absolutely surreal – from high mountain passes to ancient monasteries and serene villages, every moment felt like a postcard come to life.</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-[#60865e] rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">S</div>
+                        <div>
+                            <div class="font-bold">Suleman Ahmad</div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">I recently went on a trip to Meghalaya with TravelChef and it was truly one of the best experiences I've ever had. From the moment I arrived, the Captain was incredibly welcoming and supportive. Everything was handled very well and on time.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-16">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">What is TravelChef?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">TravelChef is India's transparent travel company that organizes community-based group trips and customized travel experiences. We believe in no-nonsense, honest travel with zero hidden costs.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">Who can join TravelChef trips?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">Anyone who loves to travel! We welcome solo travelers, couples, friends, and families. Our trips are designed for various age groups and preferences.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">Can solo travelers join group trips?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">Absolutely! Solo travelers are welcome and make up a significant portion of our community. It's a great way to meet like-minded people and make new friends.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">What is the group size?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">Our group sizes typically range from 15-30 people, depending on the destination. This ensures a perfect balance between a vibrant group atmosphere and personalized attention.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">What is included in the trip package?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">Our packages typically include accommodation, transportation, guided tours, some meals, and activities mentioned in the itinerary. Flight tickets (unless specified) and personal expenses are not included.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">Is it safe to travel with TravelChef?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">Yes! Safety is our top priority. We have trained trip captains, verified accommodations, reliable transport, and 24/7 support. We also provide free travel insurance on every trip.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">Can I customize my trip itinerary?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">Yes! We offer customized trips where you can tailor the itinerary according to your preferences. Contact us with your requirements, and we'll create a perfect trip for you.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">What are the payment options?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">We accept all major payment methods including credit/debit cards, UPI, net banking, and EMI options. You can secure your spot by paying just 20% of the trip cost upfront.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="flex justify-between items-center">
+                        <h3 class="text-lg font-bold">How can I contact TravelChef for help?</h3>
+                        <i class="fas fa-chevron-down brand-text"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p class="text-gray-600">You can reach us via phone at +91 9548690381, email at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="61280f070e2115130017040d020904074f080f">[email&#160;protected]</a>, or WhatsApp. Our team is available 24/7 to assist you.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center mb-12">
+                <h2 class="text-4xl font-bold">Related Blogs</h2>
+                <a href="#" class="brand-text font-semibold hover:underline">Read All →</a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="blog-card">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Meghalaya/blogs/places-to-visit-in-meghalaya-35283ca823-spjbsv-webp-f111111653-1752059900488.webp" alt="Meghalaya Blog">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Top Places to Visit in Meghalaya on Your Next Trip</h3>
+                        <p class="text-sm text-gray-600 mb-4">Apr 5, 2024 | 5 Min Read</p>
+                        <a href="#" class="brand-text font-semibold hover:underline">Read Now →</a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Spiti valley/blogs/10-most-beautiful-places-to-visit-in-spiti-valley-xsfzbe-webp-344275d449-1752060379904.webp" alt="Spiti Blog">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">Places to visit in Spiti Valley: A Complete Travel Guide</h3>
+                        <p class="text-sm text-gray-600 mb-4">Apr 5, 2024 | 5 Min Read</p>
+                        <a href="#" class="brand-text font-semibold hover:underline">Read Now →</a>
+                    </div>
+                </div>
+                
+                <div class="blog-card">
+                    <img src="https://d1zvcmhypeawxj.cloudfront.net/location/Vietnam/blogs/things-to-do-in-vietnam-536f64a22d-8j7xi1-webp-751090863e-1752062318192.webp" alt="Vietnam Blog">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-3">12 Best Things to Do in Vietnam for Culture, Nature & Adventure</h3>
+                        <p class="text-sm text-gray-600 mb-4">Apr 9, 2025 | 5 Min Read</p>
+                        <a href="#" class="brand-text font-semibold hover:underline">Read Now →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 brand-text">TravelChef</h3>
+                    <p class="text-gray-400 mb-4">India's Transparent Travel Company - No Bullshit, By The Travelers</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Domestic Trips -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Domestic Trips</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Meghalaya Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Spiti Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Himachal Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Ladakh Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Kashmir Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Kerala Tour Packages</a></li>
+                    </ul>
+                </div>
+                
+                <!-- International Trips -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">International Trips</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Bali Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Dubai Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Thailand Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Vietnam Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Georgia Tour Packages</a></li>
+                        <li><a href="#" class="hover:text-white">Japan Tour Packages</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Talk To Us</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="tel:+919548690381" class="hover:text-white">📞 +91 9548690381</a></li>
+                        <li><a href="/cdn-cgi/l/email-protection#41082f272e0135332037242d222924276f282f" class="hover:text-white">📧 <span class="__cf_email__" data-cfemail="3f765159507f4b4d5e495a535c575a59115651">[email&#160;protected]</span></a></li>
+                        <li><a href="https://wa.me/919548690381" class="hover:text-white"><i class="fab fa-whatsapp"></i> WhatsApp Us</a></li>
+                    </ul>
+                    
+                    <h4 class="text-lg font-bold mb-4 mt-8">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#about" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="hover:text-white">Cancellation Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 TravelChef. All rights reserved</p>
+                    <div class="flex space-x-4">
+                        <img src="https://v2-statics.s3.ap-south-1.amazonaws.com/corporate-tours/visa.svg" alt="Visa" class="h-8">
+                        <img src="https://v2-statics.s3.ap-south-1.amazonaws.com/corporate-tours/masterCard.svg" alt="MasterCard" class="h-8">
+                        <img src="https://v2-statics.s3.ap-south-1.amazonaws.com/corporate-tours/RuPay+1.svg" alt="RuPay" class="h-8">
+                        <img src="https://v2-statics.s3.ap-south-1.amazonaws.com/corporate-tours/UPI.svg" alt="UPI" class="h-8">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const closeMobileMenu = document.getElementById('closeMobileMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+        
+        closeMobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+        
+        // Tab Switching
+        const tabButtons = document.querySelectorAll('.tab-button');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+        
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const answer = element.querySelector('.faq-answer');
+            const icon = element.querySelector('i');
+            
+            // Close all other FAQs
+            document.querySelectorAll('.faq-answer').forEach(ans => {
+                if (ans !== answer) {
+                    ans.classList.remove('active');
+                }
+            });
+            
+            document.querySelectorAll('.faq-item i').forEach(i => {
+                if (i !== icon) {
+                    i.classList.remove('fa-chevron-up');
+                    i.classList.add('fa-chevron-down');
+                }
+            });
+            
+            // Toggle current FAQ
+            answer.classList.toggle('active');
+            icon.classList.toggle('fa-chevron-down');
+            icon.classList.toggle('fa-chevron-up');
+        }
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+            
